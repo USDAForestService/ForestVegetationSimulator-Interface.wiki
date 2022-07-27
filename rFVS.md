@@ -24,7 +24,7 @@ Alternatively, there is a [website](https://charcoal2.cnre.vt.edu/FVSDataConvert
 
 ## DLL provenance
 
-`rFVS` is able to make use of DLLs created with the rTools ([BuildProcess Rtools](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtools)) tool chain or the tool chains based on Cmake: [MinGW](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-MinGW) and [Unix-alike](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Unix).  Note that the FVS staff generally uses the Rtool tools and therefore they are well maintained.
+`rFVS` is able to make use of DLLs created with the RTools ([BuildProcess Rtools](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtools)) tool chain or the tool chains based on Cmake: [MinGW](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-MinGW) and [Unix-alike](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Unix).  Note that the FVS staff generally uses the RTools tool chain.
 
 So far, it has _**not**_ been possible to use `rFVS` with DLLs created with the [Visual Studio 2010 tool chain](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio). The low level incompatibility is related to differences in the way API references are stored by  different compilers: upper-case for VS2010 and lower-case for all others. Another possible incompatibility may be differences in the location of underscore decorations in the binaries. In any case, it is simple for Visual Studio developers to create deployable components with MinGW or Unix tools after developing with VS2010.
 
@@ -32,18 +32,18 @@ Whichever valid tool chain you use, `rFVS` must be able to locate and load and r
 
 ## Start up
 
-The first step is to start R and load the the rFVS package. The "unpackaged" `rFVS` functions found in `<open-fvs-interface>/rFVS/R`. Remember to replace the string `<open-fvs-interface>` with the pathname of where you have stored your copy of FVS.  If you have the rFVS package you would simply load it using the R `library("rFVS")` command.
+The first step is to start R and load the the rFVS package. The "unpackaged" `rFVS` functions found in `<FVS-interface>/rFVS/R`. Remember to replace the string `<FVS-interface>` with the pathname of where you have stored your copy of the FVS-interface repository.  If you have the rFVS package you would simply load it using the R `library("rFVS")` command.
     
-    sdir = "<open-fvs-interface>/rFVS/R"
+    sdir = "<FVS-interface>/rFVS/R"
     for (rf in dir (sdir)) source (paste(sdir,rf,sep="/"))
 
 The second step is to load the FVS shared library. A function has been provided to accomplish this task. 
     
     fvsLoad("FVSie")
 
-The preceding command assumes that program `FVSie` has been built as a shared library using the [rTools tool chain](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtools). 
+The preceding command assumes that program `FVSie` has been built as a shared library using the [RTools tool chain](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtools). 
 
-As an alternative way to load the shared libraries, the relative or complete path name of the bin can be specified. This step may be important if you are working within [R Studio](http://www.rstudio.com/), which might define the working directory differently from the `<open-fvs-interface>/rFVS/R` path. Documentation for this function is provided below. 
+As an alternative way to load the shared libraries, the relative or complete path name of the bin can be specified. This step may be important if you are working within [R Studio](http://www.rstudio.com/), which might define the working directory differently from the `<FVS-interface>/rFVS/R` path. Documentation for this function is provided below. 
     
     fvsLoad("FVSie", bin="<open-fvs>/trunk/bin")
 
