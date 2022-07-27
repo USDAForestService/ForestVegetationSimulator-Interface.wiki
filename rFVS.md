@@ -32,18 +32,20 @@ Whichever valid tool chain you use, `rFVS` must be able to locate and load and r
 
 ## Start up
 
-The first step is to start R. The "unpackaged" `rFVS` functions found in `<FVS-interface>/rFVS/R`. Remember to replace the string `<FVS-interface>` with the pathname of where you have stored your copy of the FVS-interface repository.  If you have the rFVS package [built and installed](https://github.com/USDAForestService/ForestVegetationSimulator-Interface/wiki/FVSOnline) in your R library, you would simply load it using the R `library("rFVS")` command.
+The first step is to start R. The "unpackaged" `rFVS` functions found in `<FVS-interface>/rFVS/R`. Remember to replace the string `<FVS-interface>` with the pathname of where you have stored your copy of the FVS-interface repository. 
     
     sdir = "<FVS-interface>/rFVS/R"
     for (rf in dir (sdir)) source (paste(sdir,rf,sep="/"))
+
+**NOTE:** If you have the rFVS package [built and installed](https://github.com/USDAForestService/ForestVegetationSimulator-Interface/wiki/FVSOnline) in your R library, the above two lines can be replaced by simply using the `library("rFVS")` command. The FVS staff also distributes the pre-built rFVS package within it's [complete software package](https://www.fs.usda.gov/fvs/software/complete.php), installed in the R library under ../FVS/FVSSoftware/R.
 
 The second step is to load the FVS shared library. A function has been provided to accomplish this task. 
     
     fvsLoad("FVSie")
 
-The preceding command assumes that program `FVSie` has been built as a shared library using the [RTools tool chain](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtools). 
+The preceding command assumes that program `FVSie` has been built as a shared library using the [RTools tool chain](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtools). The FVS staff also distributes the pre-built shared libraries in DLL format within it's [complete software package](https://www.fs.usda.gov/fvs/software/complete.php), installed under ../FVS/FVSSoftware/FVSbin.
 
-As an alternative way to load the shared libraries, the relative or complete path name of the bin can be specified. This step may be important if you are working within [R Studio](http://www.rstudio.com/), which might define the working directory differently from the `<FVS-interface>/rFVS/R` path. Documentation for this function is provided below. 
+**As an alternative way to load the shared libraries, the complete path name of the bin can be specified**. This step may be important if you are working within [R Studio](http://www.rstudio.com/), which might define the working directory differently from the `<FVS-interface>/rFVS/R` path. Documentation for this function is provided below. 
     
     fvsLoad("FVSie", bin="<open-fvs>/trunk/bin")
 
