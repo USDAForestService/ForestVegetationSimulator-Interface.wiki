@@ -1,6 +1,6 @@
 # Introduction
 
-This Wiki page discusses the use of FVS within the [R System for Statistical Computing](http://www.r-project.org/). As stated in the discussion of the [FVS Application Program Interface](FVS_API), using FVS as a _shared library_ requires that the library be loaded and called from a parent program -- here, the parent is R. 
+This Wiki page discusses the use of FVS within the [R System for Statistical Computing](http://www.r-project.org/). As stated in the discussion of the [FVS Application Program Interface](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API), using FVS as a _shared library_ requires that the library be loaded and called from a parent program -- here, the parent is R. 
 
 What follows is a description of each of several R functions that are in the `rFVS` portion of the open-fvs repository. This Wiki page serves as the documentation to that collection of functions. 
 
