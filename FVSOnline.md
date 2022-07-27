@@ -22,7 +22,7 @@ FVSOnline runs in a true client/server configuration. If you are interested in s
 * Having a “make” utility is helpful but if you don’t have it you can run the necessary commands from the terminal window.
 * Having the “Git” utility is helpful but you can alternatively go to the GitHub website (https://github.com/USDAForestService/ForestVegetationSimulator-Interface/archive/refs/heads/main.zip) and download the necessary zip files and unzip them.
 * You need sqlite3--if you don’t have it search for an installation package for that software and install it. It is needed by the following mdbtools so it might be installed automatically if you first do step 5. 
-* You need mdbtools if you need to import any data from Microsoft Access databases. You do not need mdbtools if your data are in Excel, .csv files, or sqlite3.  Here is a source that uses “brew” to install the software from https://formulae.brew.sh/formula/mdbtools  You may find other sources 
+* You need mdbtools if you need to import any data from Microsoft Access databases. You do not need mdbtools if your data are in Excel, .csv files, or sqlite3.  Here is a source that uses “brew” to install the software from https://formulae.brew.sh/formula/mdbtools  You may find other sources. 
 * The FVS shared libraries. If you don’t have them, you can get build them from source or get them from FMSC at  https://www.fs.fed.us/fvs/software/index.shtml (only available for Windows computers).  
 * You need to be “online” to access the Internet.
 
@@ -39,13 +39,13 @@ install.packages(neededPkgs)
 git clone https://github.com/USDAForestService/ForestVegetationSimulator-Interface.git
 ~~~
  
-* Change directories to the **fvsOLtrunk** directories, if you have *make*, then simply type `make`.  If you don’t have make, then run these commands from the terminal window. 
+* Change directories to the **fvsOL** directories, if you have *make*, then simply type `make`.  If you don’t have make, then run these commands from the terminal window. 
 ~~~
  # build the required “parms.Rdata” file from the source
  Rscript fvsOL/parms/mkpkeys.R
  
 # build the help file
-Rscript inst/extdata/mkhelp.R
+ Rscript inst/extdata/mkhelp.R
  
  # build fvsOL: the documents, the package, and then install the package
  Rscript --default-packages=devtools -e "devtools::document(pkg='fvsOL')"
