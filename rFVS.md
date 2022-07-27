@@ -2,7 +2,7 @@
 
 This Wiki page discusses the use of FVS within the [R System for Statistical Computing](http://www.r-project.org/). As stated in the discussion of the [FVS Application Program Interface](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API), using FVS as a _shared library_ requires that the library be loaded and called from a parent program -- here, the parent is R. 
 
-What follows is a description of each of several R functions that are in the `rFVS` portion of the open-fvs repository. This Wiki page serves as the documentation to that collection of functions. 
+What follows is a description of each of several R functions that are in the `rFVS` portion of the FVS-interface repository. This Wiki page serves as the documentation to that collection of functions. 
 
 This is **_experimental work_** that is subject to change, particularly with respect to adding functions. 
 
@@ -11,17 +11,16 @@ This is **_experimental work_** that is subject to change, particularly with res
 ## Notation Used Below
 
   * The code blocks specify commands entered into R. 
-  * The notation `<open-fvs-interface>/` defines the directory where the open-fvs interface code is stored on your system. Modify this string so that the path name to the files can be found. 
+  * The notation `<FVS-interface>/` defines the directory where the FVS-interface code is stored on your system. Modify this string so that the path name to the files can be found. 
 
 ## DLL Architecture and SQLite Data Format
 
-You must match the FVS DLL architecture: run 32-bit R if you have 32-bit FVS DLLs and 64-bit R if you have built FVS as 64-bit. 
+The FVS DLLs [distributed by the FVS staff](http://www.fs.fed.us/fvs/software/complete.php) are 64 bit, and require that you use the 64-bit version of R 4.0.0 or newer. These DLLs (by default installed to ../FVS/FVSSoftware/FVSbin) are also "SQLite-direct", meaning that your input data must be in SQLite format (*.db or *.sqlite extension). The new FVS interface converts valid non-SQLite databases types into the required SQLite format. Once uploaded and installed you can download the database needed for your rFVS runs. The general process is to 
 
-The FVS DLLs [distributed by the FVS staff](http://www.fs.fed.us/fvs/software/complete.php) are 64 bit, and require that you use the 64-bit version of R 4.0.0 or newer. These DLLs (installed to ../FVS/FVSbin) are also "SQLite-direct", meaning that your input data must be in SQLite format ( .db). The new FVS interface converts valid non-SQLite databases types into the required .db format. Once uploaded and installed you can download the database needed for your rFVS runs. The general process is to 
+1)	Upload and install the database by going to Mange Projects > Import input data > Upload inventory database and perform Steps 1 & 2. 
+2)	Download the converted input database by going to Manage Projects > Downloads > Click the “Input data base (all data)” button.
 
-1)	Upload and install the database by going to Upload Data > Upload inventory data and perform Steps 1 & 2. 
-2)	Download the converted input database by going to Tools > Downloads > Click the “Input data base (all data)” button.
-
+Alternatively, there is a website (https://charcoal2.cnre.vt.edu/FVSDataConvert/), hosted by Virginia Tech, where these steps can be performed outside of the FVS interface.
 
 ## DLL provenance
 
