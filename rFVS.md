@@ -32,7 +32,7 @@ Whichever valid tool chain you use, `rFVS` must be able to locate and load and r
 
 ## Start up
 
-The first step is to start R and load the the rFVS package. The "unpackaged" `rFVS` functions found in `<FVS-interface>/rFVS/R`. Remember to replace the string `<FVS-interface>` with the pathname of where you have stored your copy of the FVS-interface repository.  If you have the rFVS package you would simply load it using the R `library("rFVS")` command.
+The first step is to start R. The "unpackaged" `rFVS` functions found in `<FVS-interface>/rFVS/R`. Remember to replace the string `<FVS-interface>` with the pathname of where you have stored your copy of the FVS-interface repository.  If you have the rFVS package [built and installed](https://github.com/USDAForestService/ForestVegetationSimulator-Interface/wiki/FVSOnline) in your R library, you would simply load it using the R `library("rFVS")` command.
     
     sdir = "<FVS-interface>/rFVS/R"
     for (rf in dir (sdir)) source (paste(sdir,rf,sep="/"))
