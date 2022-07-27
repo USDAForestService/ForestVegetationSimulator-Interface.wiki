@@ -312,7 +312,7 @@ Argument Name   | Description
 
 A return code from FVS, see [Return code state](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#return-code-state). 
 
-If the return code is zero, then it is often very useful to use [fvsGetRestartcode()](rFVS#fvsgetrestartcode) to fetch the [restart code](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#stop-points) that resulted in FVS returning. When fvsRun() is called again, it will continue processing where it left off. Repeating the call to fvsRun() until it is non-zero is how to create a simple simulation. 
+If the return code is zero, then it is often very useful to use [fvsGetRestartcode()](rFVS#fvsgetrestartcode) to fetch the [restart code](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#return-code-state) that resulted in FVS returning. When fvsRun() is called again, it will continue processing where it left off. Repeating the call to fvsRun() until it is non-zero is how to create a simple simulation. 
 
 ## fvsSetCmdLine(cl = NULL)
     
