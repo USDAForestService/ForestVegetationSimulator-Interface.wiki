@@ -15,7 +15,7 @@ This is **_experimental work_** that is subject to change, particularly with res
 
 ## DLL Architecture and SQLite Data Format
 
-The FVS DLLs [distributed by the FVS staff](http://www.fs.fed.us/fvs/software/complete.php) are 64 bit, and require that you use the 64-bit version of R 4.0.0 or newer. These DLLs (by default installed to ../FVS/FVSSoftware/FVSbin) are also "SQLite-direct", meaning that your input data must be in SQLite format (*.db or *.sqlite extension). The new FVS interface converts valid non-SQLite databases types into the required SQLite format. Once uploaded and installed you can download the database needed for your rFVS runs. The general process is to 
+The FVS DLLs [distributed by the FVS staff](http://www.fs.usda.gov/fvs/software/complete.php) are 64 bit, and require that you use the 64-bit version of R 4.0.0 or newer. These DLLs (by default installed to ../FVS/FVSSoftware/FVSbin) are also "SQLite-direct", meaning that your input data must be in SQLite format (*.db or *.sqlite extension). The new FVS interface converts valid non-SQLite databases types into the required SQLite format. Once uploaded and installed you can download the database needed for your rFVS runs. The general process is to 
 
 1)	Upload and install the database by going to Mange Projects > Import input data > Upload inventory database and perform Steps 1 & 2. 
 2)	Download the converted input database by going to Manage Projects > Downloads > Click the “Input data base (all data)” button.
@@ -420,7 +420,7 @@ Example code is like a photograph: a few lines of working code are worth a 1,000
 Here is a simple run of one stand simulated with three different prescriptions. The keyword file and tree data for this run are in the `<open-fvs>/rFVS/tests/` directory. That directory is set as the working directory prior to any other commands being entered. This run is the same as that found in `<open-fvs>/trunk/tests/FVSie`, but in that case the run is done using the FVSie _program_ rather than the _shared library_. 
 
     :::R
-    setwd ("<open-fvs>/rFVS/tests")  # Note: edit <open-fvs> to reflect your system. This directory string should be wherever 
+    setwd ("<FVS-interface>/rFVS/tests")  # Note: edit <open-fvs> to reflect your system. This directory string should be wherever 
     # your keyword file and input data are located
     
     # load the R functions using this method (if you don't have the rFVS package)
