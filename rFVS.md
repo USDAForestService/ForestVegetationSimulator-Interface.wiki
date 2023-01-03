@@ -314,7 +314,7 @@ Argument Name   | Description
 
 A return code from FVS, see [Return code state](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#return-code-state). 
 
-If the return code is zero, then it is often very useful to use [fvsGetRestartcode()](rFVS#fvsgetrestartcode) to fetch the [restart code](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#return-code-state) that resulted in FVS returning. When fvsRun() is called again, it will continue processing where it left off. Repeating the call to fvsRun() until it is non-zero is how to create a simple simulation. 
+If the return code is zero, then it is often very useful to use [fvsGetRestartcode()](rFVS#fvsgetrestartcode) to fetch the [restart code](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#return-code-state) that resulted in FVS returning. When fvsRun() is called again, it will continue processing where it left off. Repeating the call to fvsRun() until it is non-zero is how to create a simple simulation. In other words, the fvsRun() command will need to be encased within a loop over all stands to run all of the stands within a given keyword file. 
 
 ## fvsSetCmdLine(cl = NULL)
     
@@ -421,7 +421,7 @@ Here is a simple run of one stand simulated with three different prescriptions. 
 
     :::R
     setwd ("<open-fvs>/rFVS/tests")  # Note: edit <open-fvs> to reflect your system. This directory string should be wherever 
-    # your keyword file and input data are loacted
+    # your keyword file and input data are located
     
     # load the R functions using this method (if you don't have the rFVS package)
     sdir = "../R"        # Note: this directory string should be wherever the rFVS functions are located
